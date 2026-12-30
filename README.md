@@ -33,7 +33,7 @@ Website: https://kad-air.github.io/sheafs/ (the `docs/` folder, published by Git
 - **Volume buttons turn pages** if you want them to (Settings → Appearance → Reading): up for
   the next page, down for the previous one.
 - **Open in Sheafs** from Files, AirDrop and the share sheet, or drop EPUBs into the app's
-  Documents folder.
+  Documents folder. Share Book, in a book's long-press menu, sends that file on, byte for byte.
 
 ## Building
 

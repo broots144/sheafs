@@ -426,7 +426,12 @@ regions (see Duo behaviour below), so check layout changes on the phone.
     new file's; refuses another book's bytes; `CatalogUpdateTests` with `alice-epub3-edited.epub`, a
     new cover and title made by a server-side editor, chapters byte-identical); `remember(_:link:…)`
     ties a book to its catalog entry; `annotations(for:)`/`bookmarks(for:)`/`add`/`delete`), `LibraryView` (cover grid;
-    even column count when a fold is present, per the Duo HIG).
+    even column count when a fold is present, per the Duo HIG), `BookShare` (Share Book in a book's
+    library menu: the system share sheet on a copy of the stored EPUB, byte for byte so the kosync
+    key holds, at tmp/SharedBooks/<title>.epub; made on the tap, not with the menu, and removed before
+    the next share and at launch, never as the sheet closes: Messages opens after it, an AirDrop may
+    still be waiting; `fileName` never gives the UUID, which is also the TITLE of a book whose EPUB
+    names none; a missing file is an alert, no sheet; `BookShareTests`).
   - `Reader/` — `BookSession` (loads the EPUB and converts every chapter in a detached task; caches
     typeset+paginated chapters per style/page size; position ↔ progress ↔ xpointer ↔ TOC/href),
     `Typesetter` (Block → NSAttributedString with the user's fonts; a table block becomes one

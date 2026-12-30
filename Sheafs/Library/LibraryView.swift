@@ -25,6 +25,9 @@ struct LibraryView: View {
     @State private var pendingDelete: Book?
     /// A plugin's screen opened from the toolbar or a book's menu (`SheafsPlugin`).
     @State private var pluginScreen: PluginScreen?
+    /// The share sheet a book's Share Book opened (`BookShare`), or why it couldn't.
+    @State private var shareSheet: BookShareSheet?
+    @State private var shareError: String?
 
     private var visibleBooks: [Book] {
         let filtered = searchText.isEmpty ? books : books.filter {
@@ -82,6 +85,17 @@ struct LibraryView: View {
                 }
             }
             .sheet(item: $pluginScreen) { PluginSheet(screen: $0) }
+            .sheet(item: $shareSheet) { sheet in
+                // Half height, as the system opens its own share sheets.
+                sheet.presentationDetents([.medium, .large])
+            }
+            .alert("Couldn't Share Book", isPresented: Binding(
+                get: { shareError != nil }, set: { if !$0 { shareError = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(shareError ?? "")
+            }
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.epub], allowsMultipleSelection: true) { result in
                 guard case .success(let urls) = result else { return }
                 Task {
@@ -142,6 +156,10 @@ struct LibraryView: View {
             book.xpointer = nil
             book.finishedAt = nil
             library.save()
+        }
+        Button("Share Book", systemImage: "square.and.arrow.up") {
+            do { shareSheet = BookShareSheet(file: try BookShare.prepare(book, in: library)) }
+            catch { shareError = error.localizedDescription }
         }
         let actions = Plugins.current?.bookActions(for: book) ?? []
         if !actions.isEmpty {
